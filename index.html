@@ -38,7 +38,7 @@
   <!-- SPA VIEW: HOME (Interactive Card Opening Slider) -->
   <main id="mainContent">
   <section id="view-home" class="page-view active-view">
-    <section class="hero-slider" id="heroSlider">
+    <section class="hero-slider" id="heroSlider" aria-roledescription="carousel" aria-label="Featured Philippine destinations">
       <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
       <div class="hero-bg hero-bg-outgoing" id="heroBgOutgoing" aria-hidden="true"></div>
       <div class="hero-overlay"></div>
@@ -69,12 +69,16 @@
         <button class="arrow arrow-right" id="nextBtn" aria-label="Next destination" aria-controls="cardQueue">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
         </button>
+        <button type="button" class="arrow autoplay-toggle" id="autoplayBtn" aria-label="Pause autoplay" title="Pause autoplay">
+          <svg class="autoplay-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke-linecap="round"/></svg>
+          <svg class="autoplay-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5l12 7-12 7z" stroke-linejoin="round"/></svg>
+        </button>
         <div class="progress-sub-container">
           <div class="progress-sub-background">
             <div class="progress-sub-foreground" id="progressBar"></div>
           </div>
         </div>
-        <div class="slide-numbers" id="slideNumber" aria-live="polite">01</div>
+        <div class="slide-numbers" id="slideNumber" aria-live="off">01</div>
       </div>
     </section>
   </section>

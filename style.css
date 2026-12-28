@@ -913,3 +913,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:no-preference){.sub-page.active-view .editorial-copy,.sub-page.active-view .section-intro,.sub-page.active-view .feature-split {animation:journal-enter .52s cubic-bezier(.22,1,.36,1) both;}.sub-page.active-view .section-intro {animation-delay:.08s;}.sub-page.active-view .feature-split {animation-delay:.13s;}.offer-art i {transition:transform .55s cubic-bezier(.22,1,.36,1);}.card-item:hover .offer-art i {transform:rotate(25deg) scale(1.15);}}
 @media(max-width:900px){.sub-page .grid-3 {grid-template-columns:repeat(2,minmax(0,1fr));}.feature-split {grid-template-columns:1fr;}.sub-page .editorial-hero {grid-template-columns:1.15fr .85fr;}.editorial-copy{padding:26px;}}
 @media(max-width:600px){.sub-page .editorial-hero{grid-template-columns:1fr;margin-bottom:28px;border-radius:20px;}.editorial-art{min-height:155px;background-image:linear-gradient(0deg,#0a1e28c9,transparent 70%),linear-gradient(180deg,#142b33,transparent 35%),var(--page-photo,url('landscape-placeholder.svg'));}.editorial-copy{padding:24px 20px;}.editorial-stats{gap:10px 17px;}.editorial-stats strong{font-size:1.25rem;}.editorial-stats span{font-size:.65rem;}.art-caption{left:20px;bottom:18px;}.sub-page .grid-3{grid-template-columns:1fr;}.section-intro{align-items:flex-start;flex-direction:column;gap:6px;}.sub-page .card-media img{height:220px;}.sub-page .flight-grid{grid-template-columns:1fr;}.travel-strip{align-items:flex-start;flex-direction:column;}.sub-page .filter-bar{padding:10px;}.trip-filter{padding:9px 13px;}.art-index{top:16px;right:16px;}}
+
+/* V8 — autoplay toggle, matching the existing carousel controls. */
+.autoplay-toggle { color:var(--primary); border-color:var(--primary); }
+.autoplay-toggle .autoplay-play { display:none; }
+.autoplay-toggle[data-paused="true"] .autoplay-play { display:block; }
+.autoplay-toggle[data-paused="true"] .autoplay-pause { display:none; }
+.autoplay-toggle:focus-visible { outline:2px solid var(--primary);outline-offset:3px; }
+@media(max-width:500px) { .pagination { gap:8px; } .slide-numbers { margin-left:0; } }

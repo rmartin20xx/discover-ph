@@ -144,7 +144,7 @@ function clearSlideVisuals() {
   $('queueGhosts').replaceChildren(); $('cardQueue').classList.remove('rail-moving');
   $('heroBgOutgoing').style.opacity='0'; railBusy=false;
 }
-function stopSlideAnimations() { pendingSlides=[]; clearSlideVisuals(); }
+function stopSlideAnimations() { pendingSlides=[]; clearSlideVisuals(); scheduleAutoplay(); }
 function makeQueueCard(idx) {
   const item=destinations[idx], card=document.createElement('button');
   card.type='button'; card.className='queue-card'; card.dataset.slide=String(idx);
@@ -229,6 +229,7 @@ function renderSlider(direction=0, oldIndex=currentIndex, steps=1, duration=620)
   movement.onfinish=()=>{
     clearSlideVisuals();
     while(pendingSlides.length && !railBusy){const next=pendingSlides.shift();startSlide(next.index,next.direction,pendingSlides.length?340:460);}
+    scheduleAutoplay();
   };
 }
 function startSlide(index,direction,duration=620) {
@@ -238,14 +239,57 @@ function startSlide(index,direction,duration=620) {
   currentIndex=index;renderSlider(direction,oldIndex,steps,duration);
 }
 function goToSlide(index,direction) {
+  clearAutoplayTimer();
   if(railBusy){pendingSlides.push({index,direction});return;}
   startSlide(index,direction);
+  scheduleAutoplay();
 }
 function stepSlide(n) {
   const base=pendingSlides.length?pendingSlides[pendingSlides.length-1].index:currentIndex;
   goToSlide(wrapIndex(base+n),Math.sign(n));
 }
-slideMotion.addEventListener?.('change',e=>{if(e.matches){const target=pendingSlides.at(-1);stopSlideAnimations();if(target)startSlide(target.index,target.direction);}});
+// V8: a single timeout, restarted only after the rail is idle.
+const autoplayDelay = 5000;
+const heroCarousel = $('heroSlider'), autoplayButton = $('autoplayBtn');
+let autoplayEnabled = !slideMotion.matches, autoplayTimer = null, carouselHovered = false;
+function clearAutoplayTimer() {
+  if(autoplayTimer !== null) clearTimeout(autoplayTimer);
+  autoplayTimer = null;
+}
+function autoplayAllowed() {
+  const focused = document.activeElement;
+  const keyboardFocus = focused && focused !== autoplayButton && heroCarousel.contains(focused) && focused.matches(':focus-visible');
+  return autoplayEnabled && !carouselHovered && !keyboardFocus && !document.hidden &&
+    $('view-home').classList.contains('active-view') && !modal.classList.contains('open') &&
+    !$('navLinks').classList.contains('open') && !railBusy && !pendingSlides.length;
+}
+function scheduleAutoplay() {
+  clearAutoplayTimer();
+  // Announce manual changes when rotation is paused, not every automatic slide.
+  $('slideNumber').setAttribute('aria-live', autoplayEnabled && !carouselHovered ? 'off' : 'polite');
+  if(!autoplayAllowed()) return;
+  autoplayTimer = setTimeout(() => {
+    autoplayTimer = null;
+    if(autoplayAllowed()) stepSlide(1);
+  }, autoplayDelay);
+}
+function updateAutoplayButton() {
+  const label = autoplayEnabled ? 'Pause autoplay' : 'Play autoplay';
+  autoplayButton.dataset.paused = String(!autoplayEnabled);
+  autoplayButton.setAttribute('aria-label',label);
+  autoplayButton.title = label;
+  scheduleAutoplay();
+}
+autoplayButton.addEventListener('click',()=>{autoplayEnabled=!autoplayEnabled;updateAutoplayButton();});
+heroCarousel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){carouselHovered=true;scheduleAutoplay();}});
+heroCarousel.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){carouselHovered=false;scheduleAutoplay();}});
+heroCarousel.addEventListener('focusin',scheduleAutoplay);
+heroCarousel.addEventListener('focusout',()=>queueMicrotask(scheduleAutoplay));
+document.addEventListener('visibilitychange',scheduleAutoplay);
+slideMotion.addEventListener?.('change',e=>{
+  if(e.matches){autoplayEnabled=false;const target=pendingSlides.at(-1);stopSlideAnimations();if(target)startSlide(target.index,target.direction);}
+  updateAutoplayButton();
+});
 let lastHeroWidth=0;
 const heroObserver=typeof ResizeObserver==='function'?new ResizeObserver(()=>{
   const width=$('heroDetails').getBoundingClientRect().width;
@@ -269,13 +313,14 @@ function openModal(d) {
   $('modalBookBtn').onclick=()=>{closeModal(false);$('cDest').value=`${d.title1} ${d.title2}`;navigateTo('contact');};
   modal.classList.add('open');
   $('mainContent').inert=true;$('navbar').inert=true;
-  document.body.classList.add('modal-open');$('closeModalBtn').focus();
+  document.body.classList.add('modal-open');$('closeModalBtn').focus();scheduleAutoplay();
 }
 function closeModal(restore=true) {
   if(!modal.classList.contains('open')) return;
   modal.classList.remove('open'); $('mainContent').inert=false;$('navbar').inert=false;
   document.body.classList.remove('modal-open');
   if(restore && previousFocus?.isConnected) previousFocus.focus();
+  scheduleAutoplay();
 }
 $('discoverBtn').addEventListener('click',()=>openModal(destinations[currentIndex]));
 $('closeModalBtn').addEventListener('click',()=>closeModal());
@@ -295,17 +340,18 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'){e.preventDefault();stepSlide(1);}
   if(e.key==='ArrowLeft'){e.preventDefault();stepSlide(-1);}
 });
-function setMenu(open) {$('navLinks').classList.toggle('open',open);$('menuToggle').setAttribute('aria-expanded',String(open));}
+function setMenu(open) {$('navLinks').classList.toggle('open',open);$('menuToggle').setAttribute('aria-expanded',String(open));scheduleAutoplay();}
 function renderRoute(route, focus=false) {
   route=routes.includes(route)?route:'home';closeModal(false);
   const targetView=$(`view-${route}`);
   const changed=!targetView.classList.contains('active-view');
   all('.page-view').forEach(v=>v.classList.toggle('active-view',v===targetView));
-  if(changed) { stopSlideAnimations(); if(route==='home') stabilizeHeroDetails(); animateCards(targetView); }
+  if(changed) { if(route!=='home')carouselHovered=false; stopSlideAnimations(); if(route==='home') stabilizeHeroDetails(); animateCards(targetView); }
   all('.nav-link').forEach(a=>{const active=a.dataset.route===route;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   setMenu(false);window.scrollTo(0,0);
   document.title=route==='home'?'DISCOVER PH — Philippine Tourism':`${route[0].toUpperCase()+route.slice(1)} | DISCOVER PH`;
   if(focus){const heading=$(`view-${route}`).querySelector('h1,h2');heading.tabIndex=-1;heading.focus({preventScroll:true});}
+  scheduleAutoplay();
 }
 function navigateTo(route) {
   if(!routes.includes(route))return;
@@ -380,4 +426,4 @@ $('contactForm').addEventListener('submit',e=>{
 });
 $('cName').addEventListener('input',()=> $('cName').setCustomValidity(''));
 ['destinations','holidays','flights','offers','contact'].forEach((route,i)=>{const art=document.querySelector(`#view-${route} .editorial-art`);const url=destinations[[0,5,1,2,3][i]].image;const img=new Image();img.onload=()=>art.style.setProperty('--page-photo',`url("${url}")`);img.src=url;});
-renderSlider();renderDestinations();routeFromHash();stabilizeHeroDetails();lastHeroWidth=$('heroDetails').getBoundingClientRect().width;
+renderSlider();renderDestinations();routeFromHash();stabilizeHeroDetails();lastHeroWidth=$('heroDetails').getBoundingClientRect().width;updateAutoplayButton();

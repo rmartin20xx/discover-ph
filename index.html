@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Philippine destinations, sample itineraries and travel budgets with Discover PH." />
+  <meta name="theme-color" content="#0f1419" />
+  <title>DISCOVER PH — Philippine Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#home" id="skipLink">Skip to content</a>
+  <noscript><p class="noscript">Please enable JavaScript to use the Discover PH travel planner.</p></noscript>
+  <!-- TOP NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo" data-route="home">
+      <span class="logo-dot"></span>
+      <span>DISCOVER PH</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active" data-route="home">Home</a>
+      <a href="#destinations" class="nav-link" data-route="destinations">Destinations</a>
+      <a href="#holidays" class="nav-link" data-route="holidays">Holidays</a>
+      <a href="#flights" class="nav-link" data-route="flights">Flights</a>
+      <a href="#offers" class="nav-link" data-route="offers">Offers</a>
+      <a href="#contact" class="nav-link" data-route="contact">Contact</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- SPA VIEW: HOME (Interactive Card Opening Slider) -->
+  <main id="mainContent">
+  <section id="view-home" class="page-view active-view">
+    <section class="hero-slider" id="heroSlider">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+      <div class="hero-bg hero-bg-outgoing" id="heroBgOutgoing" aria-hidden="true"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <div class="details" id="heroDetails">
+          <div class="hero-kicker">The islands are calling</div>
+          <div class="place-box"><span class="text" id="heroRegion"></span></div>
+          <h1 class="hero-heading"><span class="title-1" id="heroTitle1"></span><span class="title-2" id="heroTitle2"></span></h1>
+          <p class="desc" id="heroDesc"></p>
+          <div class="cta">
+            <button class="bookmark" id="bookmarkBtn" title="Save Destination" aria-label="Save destination" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="discover" id="discoverBtn">Discover Location</button>
+          </div>
+          <a class="hero-link" href="#destinations" data-route="destinations">Explore all destinations →</a>
+          <p class="photo-note">Illustrative photography · sample travel planner</p>
+        </div>
+
+        <div class="queue-wrap"><div class="queue-heading">Next escapes</div><div class="queue-viewport"><div class="card-queue" id="cardQueue" aria-label="More destinations"></div><div class="queue-ghosts" id="queueGhosts" aria-hidden="true" inert></div></div></div>
+      </div>
+
+      <div class="pagination" id="pagination">
+        <button class="arrow arrow-left" id="prevBtn" aria-label="Previous destination" aria-controls="cardQueue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="arrow arrow-right" id="nextBtn" aria-label="Next destination" aria-controls="cardQueue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <div class="progress-sub-container">
+          <div class="progress-sub-background">
+            <div class="progress-sub-foreground" id="progressBar"></div>
+          </div>
+        </div>
+        <div class="slide-numbers" id="slideNumber" aria-live="polite">01</div>
+      </div>
+    </section>
+  </section>
+
+  <!-- SPA VIEW: DESTINATIONS -->
+  <section id="view-destinations" class="page-view sub-page">
+    <div class="page-container">
+      <div class="page-header editorial-hero"><div class="editorial-copy"><span class="eyebrow editorial-kicker"><span></span>01 / EXPLORE</span><h2>Find your next <em>island escape.</em></h2><p>From quiet coastlines to rolling hills, discover a different side of the Philippines.</p><div class="editorial-stats"><div><strong>6</strong><span>Destinations</span></div><div><strong>3</strong><span>Island groups</span></div><div><strong>6</strong><span>Travel experiences</span></div></div></div><div class="editorial-art" aria-hidden="true"><div class="art-orbit"></div><span class="art-index">PH<span> / </span>01</span><span class="art-caption">THE ISLANDS ARE CALLING<span>DISCOVER PH • TRAVEL JOURNAL</span></span></div></div>
+      <div class="section-intro"><div><span class="eyebrow">THE DESTINATION COLLECTION</span><h3>Where will you go?</h3></div><span class="small-note">Illustrative photography</span></div><div class="filter-bar">
+        <div class="filter-pills">
+          <button class="pill active" aria-pressed="true" data-filter="All">All</button>
+          <button class="pill" aria-pressed="false" data-filter="Luzon">Luzon</button>
+          <button class="pill" aria-pressed="false" data-filter="Visayas">Visayas</button>
+          <button class="pill" aria-pressed="false" data-filter="Mindanao">Mindanao</button>
+          <button class="pill" aria-pressed="false" data-filter="Saved">Saved <span id="savedCount">(0)</span></button>
+        </div>
+        <input type="text" id="destSearch" aria-label="Search destinations" class="search-input" placeholder="Search destinations..." />
+      </div>
+      <p class="result-count" id="resultCount" role="status"></p>
+      <div class="grid-3" id="destinationsGrid"></div>
+    </div>
+  </section>
+
+  <!-- SPA VIEW: HOLIDAYS / PACKAGES -->
+  <section id="view-holidays" class="page-view sub-page">
+    <div class="page-container">
+      <div class="page-header editorial-hero"><div class="editorial-copy"><span class="eyebrow editorial-kicker"><span></span>02 / EXPERIENCE</span><h2>Make every day <em>an adventure.</em></h2><p>Find a sample itinerary for your travel style, from island hopping to heritage trails.</p><div class="editorial-stats"><div><strong>3–4</strong><span>Days away</span></div><div><strong>6</strong><span>Trip ideas</span></div><div><strong>2</strong><span>Trip lengths</span></div></div></div><div class="editorial-art" aria-hidden="true"><div class="art-orbit"></div><span class="art-index">PH<span> / </span>02</span><span class="art-caption">THE ISLANDS ARE CALLING<span>DISCOVER PH • TRAVEL JOURNAL</span></span></div></div>
+      <div class="section-intro"><div><span class="eyebrow">FIND YOUR TRAVEL STYLE</span><h3>Trips worth dreaming about.</h3></div><span class="small-note">Sample prices &amp; itineraries</span></div><div class="trip-filters" aria-label="Filter itineraries"><button type="button" class="trip-filter active" data-trip="all" aria-pressed="true">All trips</button><button type="button" class="trip-filter" data-trip="coast" aria-pressed="false">Beach &amp; islands</button><button type="button" class="trip-filter" data-trip="adventure" aria-pressed="false">Adventure</button><button type="button" class="trip-filter" data-trip="culture" aria-pressed="false">Culture &amp; nature</button></div><p class="result-count" id="tripCount" role="status"></p><div class="grid-3" id="packagesGrid"></div>
+    </div>
+  </section>
+
+  <!-- SPA VIEW: FLIGHTS -->
+  <section id="view-flights" class="page-view sub-page">
+    <div class="page-container">
+      <div class="page-header editorial-hero"><div class="editorial-copy"><span class="eyebrow editorial-kicker"><span></span>03 / TAKE OFF</span><h2>Your journey <em>starts here.</em></h2><p>Build a sample round-trip budget before planning your next Philippine escape.</p><div class="editorial-stats"><div><strong>PHP</strong><span>Currency</span></div><div><strong>1–10</strong><span>Travelers</span></div><div><strong>Demo</strong><span>Fare estimates</span></div></div></div><div class="editorial-art" aria-hidden="true"><div class="art-orbit"></div><span class="art-index">PH<span> / </span>03</span><span class="art-caption">THE ISLANDS ARE CALLING<span>DISCOVER PH • TRAVEL JOURNAL</span></span></div></div>
+      <div class="section-intro"><div><span class="eyebrow">YOUR FLIGHT PLAN</span><h3>Pick a route. Set a budget.</h3></div><span class="small-note">Illustrative rates only</span></div><div class="feature-split"><form class="flight-card glass-panel" id="flightForm"><div class="panel-title"><span class="panel-step">01</span><div><h3>Flight details</h3><p>Round-trip budget estimator</p></div></div>
+        <div class="flight-grid">
+          <div class="form-group">
+            <label for="flightFrom">Origin</label>
+            <select id="flightFrom">
+              <option value="MNL">Manila (MNL)</option>
+              <option value="CRK">Clark (CRK)</option>
+              <option value="CEB">Cebu (CEB)</option>
+              <option value="DVO">Davao (DVO)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="flightTo">Destination</label>
+            <select id="flightTo">
+              <option value="PPS">Puerto Princesa / Palawan (PPS)</option>
+              <option value="IAO">Siargao (IAO)</option>
+              <option value="MPH">Caticlan / Boracay (MPH)</option>
+              <option value="BSO">Basco / Batanes (BSO)</option>
+              <option value="TAG">Tagbilaran / Bohol (TAG)</option>
+              <option value="CEB">Cebu (CEB)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="flightPax">Passengers</label>
+            <input type="number" id="flightPax" required min="1" max="10" value="2" />
+          </div>
+          <div class="form-group">
+            <label for="flightDate">Departure Date</label>
+            <input type="date" id="flightDate" required />
+          </div>
+        </div>
+        <button class="btn-primary" id="estimateFlightBtn" type="submit">Estimate Budget</button>
+        <div class="flight-result" id="flightResult" role="status"></div></form><aside class="journey-panel glass-panel"><span class="eyebrow">YOUR ROUTE AT A GLANCE</span><div class="route-visual"><div><strong id="routeOrigin">MNL</strong><span>FROM</span></div><div class="route-dash"><span aria-hidden="true">✈</span></div><div><strong id="routeDestination">PPS</strong><span>TO</span></div></div><div class="route-meta"><div><span>Travelers</span><strong id="routeTravelers">2</strong></div><div><span>Departure</span><strong id="routeDate">—</strong></div></div><div class="estimate-highlight"><span>Sample total</span><strong id="routeBudget">—</strong><small>Submit your flight details to calculate.</small></div><p class="small-note">Not live fares, availability, direct routes or confirmed schedules. Origin and date are planning inputs only.</p></aside></div>
+    </div>
+  </section>
+
+  <!-- SPA VIEW: OFFERS -->
+  <section id="view-offers" class="page-view sub-page">
+    <div class="page-container">
+      <div class="page-header editorial-hero"><div class="editorial-copy"><span class="eyebrow editorial-kicker"><span></span>04 / SAVE & EXPLORE</span><h2>More memories. <em>More possibilities.</em></h2><p>Explore sample travel deals and add a promo code to your inquiry draft.</p><div class="editorial-stats"><div><strong>3</strong><span>Sample deals</span></div><div><strong>3</strong><span>Promo codes</span></div><div><strong>Demo</strong><span>Not redeemable</span></div></div></div><div class="editorial-art" aria-hidden="true"><div class="art-orbit"></div><span class="art-index">PH<span> / </span>04</span><span class="art-caption">THE ISLANDS ARE CALLING<span>DISCOVER PH • TRAVEL JOURNAL</span></span></div></div>
+      <div class="section-intro"><div><span class="eyebrow">THE DEAL COLLECTION</span><h3>A little extra for your escape.</h3></div><span class="small-note">Demo codes · not redeemable</span></div><div class="grid-3" id="offersGrid"></div><div class="travel-strip"><div><span class="eyebrow">NOT SURE WHERE TO GO?</span><h3>Find your perfect island first.</h3></div><a class="strip-link" href="#destinations" data-route="destinations">Explore destinations →</a></div>
+    </div>
+  </section>
+
+  <!-- SPA VIEW: CONTACT -->
+  <section id="view-contact" class="page-view sub-page">
+    <div class="page-container">
+      <div class="page-header editorial-hero"><div class="editorial-copy"><span class="eyebrow editorial-kicker"><span></span>05 / MAKE IT HAPPEN</span><h2>Tell us about <em>your dream trip.</em></h2><p>Collect your travel ideas in one downloadable inquiry draft. No information is sent to a server.</p><div class="editorial-stats"><div><strong>01</strong><span>Choose a place</span></div><div><strong>02</strong><span>Make a plan</span></div><div><strong>03</strong><span>Download draft</span></div></div></div><div class="editorial-art" aria-hidden="true"><div class="art-orbit"></div><span class="art-index">PH<span> / </span>05</span><span class="art-caption">THE ISLANDS ARE CALLING<span>DISCOVER PH • TRAVEL JOURNAL</span></span></div></div>
+      <div class="section-intro"><div><span class="eyebrow">YOUR TRAVEL NOTEBOOK</span><h3>Let's put your plans together.</h3></div><span class="small-note">Private draft · no submission</span></div><div class="feature-split"><form class="contact-form glass-panel" id="contactForm"><div class="panel-title"><span class="panel-step">01</span><div><h3>Travel inquiry</h3><p>Make it yours.</p></div></div>
+        <div class="flight-grid">
+          <div class="form-group">
+            <label for="cName">Full Name</label>
+            <input type="text" id="cName" autocomplete="name" maxlength="100" required placeholder="Juan Dela Cruz" />
+          </div>
+          <div class="form-group">
+            <label for="cEmail">Email Address</label>
+            <input type="email" id="cEmail" autocomplete="email" maxlength="254" required placeholder="juan@example.com" />
+          </div>
+        </div>
+        <div class="flight-grid">
+          <div class="form-group">
+            <label for="cDest">Preferred Destination / Package</label>
+            <input type="text" id="cDest" maxlength="150" placeholder="e.g., El Nido, Palawan" />
+          </div>
+          <div class="form-group">
+            <label for="cPromo">Promo Code (Optional)</label>
+            <input type="text" id="cPromo" maxlength="50" placeholder="e.g., ISLAND20" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cMsg">Message / Travel Notes</label>
+          <textarea id="cMsg" maxlength="2000" rows="4" placeholder="Preferred dates, number of travelers, special requests..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Download inquiry draft</button>
+        <p class="form-note" role="status" id="contactResult">No message will be sent. The downloaded text contains the details you enter; share it only with a trusted recipient.</p>
+      </form><aside class="contact-guide glass-panel"><span class="eyebrow">BEFORE YOU GO</span><h3>Little details, big adventures.</h3><ol class="guide-steps"><li><b>01</b><div><strong>Choose your escape</strong><p>Pick an island or a sample tour.</p></div></li><li><b>02</b><div><strong>Think about your dates</strong><p>Add your travel party, dates and budget.</p></div></li><li><b>03</b><div><strong>Keep your travel draft</strong><p>Download and share only with someone you trust.</p></div></li></ol><div class="faq"><h4>Good to know</h4><details><summary>Does this submit a booking?</summary><p>No. It only downloads a text draft to your device.</p></details><details><summary>Are prices confirmed?</summary><p>No. All prices and promotions are illustrative, not live offers.</p></details><details><summary>Can I edit the inquiry?</summary><p>Yes. Change the form and download a new copy anytime.</p></details></div></aside></div></div></section>
+
+  </main>
+  <!-- LOCATION DETAILS MODAL -->
+  <div class="modal-backdrop" id="locationModal">
+    <div class="modal-content glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      <img id="modalImg" alt="" class="modal-img" />
+      <div class="modal-body">
+        <span class="eyebrow" id="modalRegion"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-meta">
+          <div><strong>Best Time:</strong> <span id="modalBestTime"></span></div>
+          <div><strong>Highlights:</strong> <span id="modalHighlights"></span></div>
+        </div>
+        <button class="btn-primary" id="modalBookBtn">Prepare inquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
